@@ -10,17 +10,17 @@ export class DownloadComponent {
     {
       platform: 'Windows',
       icon: 'assets/download-windows.png',
-      url: 'https://github.com/foraydev/gravitas-releases/releases/download/v0.4.1/Glumion.Windows.Build.zip'
+      url: 'https://github.com/foraydev/gravitas-releases/releases/download/v0.4.2/Glumion.Windows.zip'
     },
     {
       platform: 'Mac',
       icon: 'assets/download-mac.png',
-      url: '[INSERT_MAC_DOWNLOAD_LINK]'
+      url: 'https://github.com/foraydev/gravitas-releases/releases/download/v0.4.2/Glumion.-.Mac.Build.app.zip'
     },
     {
       platform: 'Steam Deck',
       icon: 'assets/download-steam-deck.svg',
-      url: 'https://github.com/foraydev/gravitas-releases/releases/download/v0.4.1/Glumion.Steam.Deck.Build.zip'
+      url: 'https://github.com/foraydev/gravitas-releases/releases/download/v0.4.2/Glumion.Steam.Deck.zip'
     }
   ];
 }
