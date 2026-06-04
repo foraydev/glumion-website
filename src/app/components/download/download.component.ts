@@ -15,7 +15,7 @@ export class DownloadComponent {
     {
       platform: 'Mac',
       icon: 'assets/download-mac.png',
-      url: 'https://github.com/foraydev/gravitas-releases/releases/download/v0.4.2/Glumion.-.Mac.Build.app.zip'
+      url: 'https://github.com/foraydev/gravitas-releases/releases/download/v0.4.2/Glumion.-.Mac.app.zip'
     },
     {
       platform: 'Steam Deck',
