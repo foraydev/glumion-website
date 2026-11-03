@@ -31,6 +31,7 @@ Navigate to `http://localhost:4200/`. The application will automatically reload 
 
 ```bash
 npm run build:prod
+ng build --output-path docs --base-href /
 ```
 
 The build artifacts will be stored in the `dist/` directory.
