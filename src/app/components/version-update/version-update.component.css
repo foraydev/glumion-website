@@ -1,0 +1,43 @@
+.version-update {
+  padding: 0 20px 80px;
+}
+
+.version-update-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.version-update-banner {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 5px solid #ffffff;
+  border-radius: 15px;
+  background: transparent;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.version-update-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.version-update-banner:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+.version-update-banner:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 4px;
+}
+
+@media (max-width: 768px) {
+  .version-update {
+    padding-bottom: 50px;
+  }
+}

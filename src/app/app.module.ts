@@ -8,6 +8,7 @@ import { AboutComponent } from './components/about/about.component';
 import { AboutSectionComponent } from './components/about-section/about-section.component';
 import { DownloadComponent } from './components/download/download.component';
 import { FooterComponent } from './components/footer/footer.component';
+import { VersionUpdateComponent } from './components/version-update/version-update.component';
 import { CommonModule } from '@angular/common';
 
 @NgModule({
@@ -19,7 +20,8 @@ import { CommonModule } from '@angular/common';
     AboutComponent,
     AboutSectionComponent,
     DownloadComponent,
-    FooterComponent
+    FooterComponent,
+    VersionUpdateComponent
   ],
   imports: [
     BrowserModule,
