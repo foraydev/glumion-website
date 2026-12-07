@@ -1,0 +1,31 @@
+<div class="modal-overlay" (click)="onOverlayClick($event)">
+  <section
+    class="export-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="export-modal-title">
+    <h2 id="export-modal-title">Enter Archipelago access code:</h2>
+    <form (submit)="onFormSubmit($event)">
+      <input
+        #accessCodeInput
+        type="text"
+        class="access-code-input"
+        aria-label="Six-character Archipelago access code"
+        placeholder="ABC123"
+        autocomplete="off"
+        autocapitalize="characters"
+        spellcheck="false"
+        [value]="code"
+        [disabled]="isLoading"
+        (input)="onCodeInput($event)">
+      <div class="error-message" role="alert" aria-live="polite">{{ errorMessage }}</div>
+      <button
+        type="submit"
+        class="submit-button"
+        [disabled]="!isCodeValid || isLoading">
+        <span *ngIf="isLoading" class="loading-spinner" aria-hidden="true"></span>
+        <span>{{ isLoading ? 'Retrieving...' : 'Submit' }}</span>
+      </button>
+    </form>
+  </section>
+</div>

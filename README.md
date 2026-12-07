@@ -26,6 +26,7 @@ npm start
 ```
 
 Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+The development server proxies `GET /api/exports/code/:CODE` to `https://glumion-archipelago.foraygamedev.workers.dev/api/exports/code/:CODE` (see `proxy.conf.cjs`). Open the app through `npm start`; a static file server does not provide this proxy.
 
 ## Build
 

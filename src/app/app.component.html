@@ -1,5 +1,5 @@
 <div class="app-container">
-  <app-header></app-header>
+  <app-header (openExport)="isExportModalOpen = true"></app-header>
   <app-hero></app-hero>
   <app-trailer></app-trailer>
   <app-version-update [backgroundImage]="'assets/glumion-050-update-banner.png'"></app-version-update>
@@ -7,3 +7,7 @@
   <app-download></app-download>
   <app-footer></app-footer>
 </div>
+<app-archipelago-export-modal
+  *ngIf="isExportModalOpen"
+  (closed)="isExportModalOpen = false">
+</app-archipelago-export-modal>

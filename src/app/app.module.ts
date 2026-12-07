@@ -10,6 +10,8 @@ import { DownloadComponent } from './components/download/download.component';
 import { FooterComponent } from './components/footer/footer.component';
 import { VersionUpdateComponent } from './components/version-update/version-update.component';
 import { CommonModule } from '@angular/common';
+import { HttpClientModule } from '@angular/common/http';
+import { ArchipelagoExportModalComponent } from './components/archipelago-export-modal/archipelago-export-modal.component';
 
 @NgModule({
   declarations: [
@@ -21,11 +23,13 @@ import { CommonModule } from '@angular/common';
     AboutSectionComponent,
     DownloadComponent,
     FooterComponent,
-    VersionUpdateComponent
+    VersionUpdateComponent,
+    ArchipelagoExportModalComponent
   ],
   imports: [
     BrowserModule,
-    CommonModule
+    CommonModule,
+    HttpClientModule
   ],
   providers: [],
   bootstrap: [AppComponent]

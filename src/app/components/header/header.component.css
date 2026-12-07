@@ -50,6 +50,13 @@
   color: #b8c5d6;
 }
 
+.export-trigger {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+}
+
 .mobile-menu-toggle {
   display: none;
   background: none;

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 
 @Component({
   selector: 'app-header',
@@ -7,6 +7,7 @@ import { Component, OnInit } from '@angular/core';
 })
 export class HeaderComponent implements OnInit {
   isMenuOpen = false;
+  @Output() openExport = new EventEmitter<void>();
 
   constructor() { }
 
@@ -15,6 +16,11 @@ export class HeaderComponent implements OnInit {
 
   toggleMenu() {
     this.isMenuOpen = !this.isMenuOpen;
+  }
+
+  openExportModal() {
+    this.isMenuOpen = false;
+    this.openExport.emit();
   }
 
   scrollToSection(sectionId: string) {
