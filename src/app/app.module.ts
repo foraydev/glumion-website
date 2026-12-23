@@ -11,7 +11,18 @@ import { FooterComponent } from './components/footer/footer.component';
 import { VersionUpdateComponent } from './components/version-update/version-update.component';
 import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
+import { FormsModule } from '@angular/forms';
 import { ArchipelagoExportModalComponent } from './components/archipelago-export-modal/archipelago-export-modal.component';
+import { RouterModule, Routes } from '@angular/router';
+import { HomePageComponent } from './components/home-page/home-page.component';
+import { DataPackEditorComponent } from './components/data-pack-editor/data-pack-editor.component';
+import { ImagePreviewComponent } from './components/image-preview/image-preview.component';
+
+const routes: Routes = [
+  { path: '', component: HomePageComponent },
+  { path: 'datapacks', component: DataPackEditorComponent },
+  { path: '**', redirectTo: '' }
+];
 
 @NgModule({
   declarations: [
@@ -24,12 +35,20 @@ import { ArchipelagoExportModalComponent } from './components/archipelago-export
     DownloadComponent,
     FooterComponent,
     VersionUpdateComponent,
-    ArchipelagoExportModalComponent
+    ArchipelagoExportModalComponent,
+    HomePageComponent,
+    DataPackEditorComponent,
+    ImagePreviewComponent
   ],
   imports: [
     BrowserModule,
     CommonModule,
-    HttpClientModule
+    FormsModule,
+    HttpClientModule,
+    RouterModule.forRoot(routes, {
+      anchorScrolling: 'enabled',
+      scrollPositionRestoration: 'enabled'
+    })
   ],
   providers: [],
   bootstrap: [AppComponent]

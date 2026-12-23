@@ -1,7 +1,7 @@
 <header class="header">
   <div class="header-content">
     <div class="logo-container">
-      <img src="assets/glumion-logo.png" alt="Glumion Logo" class="logo" (click)="scrollToTop()">
+      <img src="assets/glumion-logo.png" alt="Glumion Logo" class="logo" (click)="goHome()">
     </div>
     
     <button class="mobile-menu-toggle" (click)="toggleMenu()">
@@ -13,6 +13,7 @@
       <a class="nav-item" (click)="scrollToSection('trailer')">Trailer</a>
       <a class="nav-item" (click)="scrollToSection('about')">About</a>
       <a class="nav-item" (click)="scrollToSection('download')">Download</a>
+      <a class="nav-item" routerLink="/datapacks" (click)="closeMenu()">Archipelago Data Packs</a>
       <button class="nav-item export-trigger" type="button" (click)="openExportModal()">Archipelago File Download</button>
     </nav>
   </div>

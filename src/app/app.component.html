@@ -1,11 +1,6 @@
 <div class="app-container">
   <app-header (openExport)="isExportModalOpen = true"></app-header>
-  <app-hero></app-hero>
-  <app-trailer></app-trailer>
-  <app-version-update [backgroundImage]="'assets/glumion-050-update-banner.png'"></app-version-update>
-  <app-about></app-about>
-  <app-download></app-download>
-  <app-footer></app-footer>
+  <router-outlet></router-outlet>
 </div>
 <app-archipelago-export-modal
   *ngIf="isExportModalOpen"

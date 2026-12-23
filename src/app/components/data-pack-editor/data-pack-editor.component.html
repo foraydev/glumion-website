@@ -1,0 +1,104 @@
+<main class="data-pack-page">
+  <section class="page-heading">
+    <p class="eyebrow">GLUMION · ARCHIPELAGO</p>
+    <h1>Archipelago Data Packs</h1>
+    <p>Create a data pack or edit one you already have to customize how Glumion displays your game.</p>
+  </section>
+
+  <section *ngIf="mode === 'choose'" class="start-panel">
+    <h2>How would you like to begin?</h2>
+    <p>Upload a <code>.grvap</code> data pack to edit it, or start a new one from scratch.</p>
+    <div class="start-actions">
+      <button type="button" class="primary-button" (click)="startNewPack()">Create a new data pack</button>
+      <label class="secondary-button upload-pack-button">
+        Upload an existing data pack
+        <input type="file" accept=".grvap,.zip,application/zip" (change)="onPackSelected($event)">
+      </label>
+    </div>
+    <p *ngIf="errorMessage" class="page-error" role="alert">{{ errorMessage }}</p>
+  </section>
+
+  <section *ngIf="mode === 'editor'" class="editor">
+    <div class="editor-toolbar">
+      <button type="button" class="text-button" (click)="returnToStart()">← Back</button>
+      <span *ngIf="isEditingExistingPack" class="editing-label">Editing existing data pack</span>
+      <button type="button" class="primary-button export-button" (click)="exportPack()">Export .grvap</button>
+    </div>
+
+    <div class="editor-panel pack-details">
+      <h2>Data Pack Details</h2>
+      <label class="game-name-field">
+        <span>Game Name</span>
+        <input
+          type="text"
+          [(ngModel)]="gameName"
+          maxlength="120"
+          placeholder="e.g. Hollow Knight"
+          autocomplete="off">
+      </label>
+      <div class="portal-fields">
+        <app-image-preview label="Portal Background" [image]="slotBackground" (imageChange)="slotBackground = $event"></app-image-preview>
+        <app-image-preview label="Portal Character" [image]="slotCharacter" (imageChange)="slotCharacter = $event"></app-image-preview>
+        <label class="color-field">
+          <span>Slot Color</span>
+          <span class="color-picker-row">
+            <input type="color" [(ngModel)]="slotColor" aria-label="Slot color">
+            <code>{{ slotColor.toUpperCase() }}</code>
+          </span>
+        </label>
+      </div>
+    </div>
+
+    <section class="editor-panel overrides-panel">
+      <div class="overrides-heading">
+        <div>
+          <h2>Item Overrides</h2>
+          <p>Choose custom images for items in this game. Glumion expects item images to be <strong>150px × 150px</strong> for the most consistent results, but other sizes work too.</p>
+        </div>
+      </div>
+
+      <div class="default-item-images">
+        <app-image-preview
+          label="Default Progression Item Image"
+          [image]="defaultProgressionItem"
+          (imageChange)="defaultProgressionItem = $event">
+        </app-image-preview>
+        <app-image-preview
+          label="Default Filler Item Image"
+          [image]="defaultFillerItem"
+          (imageChange)="defaultFillerItem = $event">
+        </app-image-preview>
+        <p class="default-image-note">If no image is provided, Glumion will provide a default.</p>
+      </div>
+
+      <div *ngIf="itemOverrides.length" class="override-list">
+        <div *ngFor="let override of itemOverrides; let index = index" class="override-row">
+          <label class="item-name-field">
+            <span>Item Name</span>
+            <input
+              type="text"
+              [(ngModel)]="override.name"
+              maxlength="160"
+              placeholder="e.g. Mantis Claw"
+              [attr.aria-label]="'Item name for override ' + (index + 1)">
+          </label>
+          <span class="maps-to" aria-hidden="true"></span>
+          <app-image-preview
+            [label]="'Item Image ' + (index + 1)"
+            [image]="override.image"
+            (imageChange)="override.image = $event">
+          </app-image-preview>
+          <button type="button" class="remove-override" (click)="removeOverride(override.id)" [attr.aria-label]="'Remove override ' + (index + 1)">×</button>
+        </div>
+      </div>
+      <div *ngIf="itemOverrides.length === 0" class="empty-overrides">
+        No item overrides yet. Add one with the plus button.
+      </div>
+
+      <button type="button" class="add-override" (click)="addOverride()" aria-label="Add item override">+</button>
+    </section>
+
+    <p *ngIf="errorMessage" class="page-error" role="alert">{{ errorMessage }}</p>
+    <p *ngIf="successMessage" class="page-success" role="status">{{ successMessage }}</p>
+  </section>
+</main>
